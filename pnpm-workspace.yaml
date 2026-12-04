@@ -1,0 +1,4 @@
+allowBuilds:
+  '@openuidev/lang-core': false
+  koffi: false
+  esbuild: true

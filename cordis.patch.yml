@@ -1,0 +1,6 @@
+- insert:
+    - id: intelligent-ui
+      name: '@a-pei-lun/intelligent-ui'
+      config:
+        mode: manual
+        manualTriggerPhrase: '请用交互视图'

@@ -1,0 +1,480 @@
+/*
+ * Intelligent UI surface styles.
+ *
+ * Colours come from the tokens the host theme actually defines
+ * (--dsw-alias-*); the --iui-* names below are aliases, never new globals.
+ * The root establishes its own inline-size container so Grid collapses on the
+ * width it is given, which is what happens when the sidebar narrows the
+ * transcript without resizing the window.
+ *
+ * Every state root declares the whole variable set. A rejected, waiting or
+ * unsupported panel is rendered INSTEAD of .iui-root, so it must never depend
+ * on that ancestor for its spacing, border or colours.
+ */
+
+.iui-root,
+.iui-rejected,
+.iui-waiting,
+.iui-unsupported,
+.iui-action-confirm,
+.iui-action-notice {
+  --iui-gap-sm: 6px;
+  --iui-gap-md: 12px;
+  --iui-gap-lg: 18px;
+  --iui-radius: 10px;
+  --iui-border: var(--dsw-alias-border-l2, var(--dsw-alias-border-l1, rgba(128, 128, 128, 0.28)));
+  --iui-surface-bg: var(--dsw-alias-bg-layer-1, rgba(127, 127, 127, 0.04));
+  --iui-surface-bg-2: var(--dsw-alias-bg-layer-2, rgba(127, 127, 127, 0.07));
+  --iui-text: var(--dsw-alias-label-primary, inherit);
+  --iui-text-muted: var(--dsw-alias-label-secondary, rgba(128, 128, 128, 0.9));
+  --iui-accent: var(--dsw-alias-brand-primary, #4c7ef3);
+  --iui-positive: var(--dsw-alias-state-success-primary, #2f9e5f);
+  --iui-caution: var(--dsw-alias-state-warn-primary, #c08a15);
+  --iui-negative: var(--dsw-alias-state-error-primary, #cc4b4b);
+  --iui-code-bg: var(--dsw-alias-markdown-code-block, rgba(127, 127, 127, 0.1));
+
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--iui-text);
+  font: inherit;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.iui-root {
+  container-type: inline-size;
+  container-name: iui;
+}
+
+.iui-root *, .iui-root *::before, .iui-root *::after { box-sizing: border-box; }
+.iui-root > * { max-width: 100%; min-width: 0; }
+
+.iui-surface {
+  display: flex; flex-direction: column; gap: var(--iui-gap-md);
+  padding: var(--iui-gap-lg);
+  border: 1px solid var(--iui-border); border-radius: var(--iui-radius);
+  background: var(--iui-surface-bg);
+  max-width: 100%; min-width: 0;
+}
+.iui-surface-title { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+.iui-surface-body, .iui-section-body, .iui-stack { display: flex; flex-direction: column; gap: var(--iui-gap-md); min-width: 0; }
+.iui-stack[data-gap="sm"] { gap: var(--iui-gap-sm); }
+.iui-stack[data-gap="lg"] { gap: var(--iui-gap-lg); }
+
+.iui-section {
+  display: flex; flex-direction: column; gap: var(--iui-gap-sm);
+  padding-left: var(--iui-gap-md);
+  border-left: 2px solid var(--iui-border); min-width: 0;
+}
+.iui-section-title { margin: 0; font-size: 0.9375rem; font-weight: 600; }
+
+.iui-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--iui-gap-md); min-width: 0; }
+.iui-grid[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.iui-grid[data-columns="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@container iui (max-width: 420px) {
+  .iui-grid[data-columns="2"], .iui-grid[data-columns="3"] { grid-template-columns: minmax(0, 1fr); }
+}
+
+.iui-text { margin: 0; min-width: 0; }
+.iui-text[data-size="caption"] { font-size: 0.8125rem; color: var(--iui-text-muted); }
+.iui-text[data-size="lead"] { font-size: 1rem; font-weight: 500; }
+.iui-text[data-tone="accent"] { color: var(--iui-accent); }
+.iui-text[data-tone="positive"] { color: var(--iui-positive); }
+.iui-text[data-tone="caution"] { color: var(--iui-caution); }
+.iui-text[data-tone="negative"] { color: var(--iui-negative); }
+
+.iui-metric { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.iui-metric-label { font-size: 0.8125rem; color: var(--iui-text-muted); }
+.iui-metric-value {
+  font-size: 1.5rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums;
+  display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; min-width: 0;
+}
+.iui-metric-unit { font-size: 0.875rem; font-weight: 500; color: var(--iui-text-muted); }
+.iui-metric-delta { font-size: 0.8125rem; color: var(--iui-text-muted); }
+.iui-metric[data-tone="positive"] .iui-metric-delta { color: var(--iui-positive); }
+.iui-metric[data-tone="negative"] .iui-metric-delta { color: var(--iui-negative); }
+
+.iui-note {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: var(--iui-gap-md);
+  border: 1px solid var(--iui-border); border-radius: var(--iui-radius);
+  background: var(--iui-surface-bg-2); min-width: 0;
+}
+.iui-note-title { font-weight: 600; font-size: 0.875rem; }
+.iui-note-body { font-size: 0.875rem; color: var(--iui-text-muted); }
+
+.iui-comparison { min-width: 0; max-width: 100%; overflow-x: auto; }
+.iui-table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
+.iui-table th, .iui-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--iui-border); vertical-align: top; }
+/* Headers keep their words: a narrow container scrolls the table inside
+ * .iui-comparison instead of crushing every header into single characters.
+ * Cells still wrap, so ordinary prose stays readable. */
+.iui-table th { font-weight: 600; color: var(--iui-text-muted); white-space: nowrap; }
+
+/* Tabs: the tablist scrolls, the panel keeps its mount while hidden. */
+.iui-tabs { display: flex; flex-direction: column; gap: var(--iui-gap-sm); min-width: 0; max-width: 100%; }
+.iui-tablist { display: flex; gap: 4px; border-bottom: 1px solid var(--iui-border); overflow-x: auto; max-width: 100%; }
+.iui-tab {
+  appearance: none; background: transparent; border: 0; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; padding: 6px 10px; font: inherit; font-size: 0.875rem;
+  color: var(--iui-text-muted); cursor: pointer; white-space: nowrap;
+}
+.iui-tab[data-selected="true"] { color: var(--iui-text); border-bottom-color: var(--iui-accent); font-weight: 600; }
+.iui-tab:focus-visible { outline: 2px solid var(--iui-accent); outline-offset: 2px; }
+.iui-tab-panel { min-width: 0; padding-top: var(--iui-gap-sm); }
+/* The class above would otherwise beat the UA [hidden] rule, so the hidden
+ * state is stated here explicitly: a panel is mounted but never painted. */
+.iui-tab-panel[hidden] { display: none; }
+
+/* DataTable: the table scrolls inside its own box, never the page. */
+.iui-datatable { display: flex; flex-direction: column; gap: var(--iui-gap-sm); min-width: 0; max-width: 100%; }
+.iui-table-scroll { min-width: 0; max-width: 100%; overflow-x: auto; }
+.iui-table-caption { caption-side: top; text-align: left; padding-bottom: 6px; font-size: 0.8125rem; color: var(--iui-text-muted); }
+.iui-table-tools { display: flex; justify-content: flex-end; }
+.iui-table-filter { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; color: var(--iui-text-muted); min-width: 0; }
+.iui-table-filter input {
+  font: inherit; font-size: 0.8125rem; padding: 4px 8px; width: 180px; max-width: 100%; min-width: 0;
+  color: var(--iui-text); background: transparent; border: 1px solid var(--iui-border); border-radius: 6px;
+}
+.iui-table-filter input:focus-visible { outline: 2px solid var(--iui-accent); outline-offset: 1px; }
+.iui-sort {
+  appearance: none; background: transparent; border: 0; padding: 0; font: inherit; color: inherit;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+}
+.iui-sort:focus-visible { outline: 2px solid var(--iui-accent); outline-offset: 2px; }
+.iui-sort-indicator { font-size: 0.6875rem; }
+.iui-datatable td[data-iui-unknown="true"] { color: var(--iui-text-muted); }
+
+.iui-badge {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px;
+  border: 1px solid var(--iui-accent); color: var(--iui-accent);
+  font-size: 0.6875rem; font-weight: 600; line-height: 1.6; vertical-align: middle;
+}
+
+.iui-empty, .iui-muted { color: var(--iui-text-muted); }
+.iui-empty { margin: 0; font-size: 0.8125rem; }
+
+.iui-rejected, .iui-waiting, .iui-unsupported {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: var(--iui-gap-md);
+  border: 1px dashed var(--iui-border); border-radius: var(--iui-radius);
+  min-width: 0; max-width: 100%;
+}
+.iui-rejected-title, .iui-unsupported-title { margin: 0; font-weight: 600; font-size: 0.875rem; }
+.iui-rejected-meta, .iui-unsupported-meta { margin: 0; font-size: 0.8125rem; color: var(--iui-text-muted); }
+
+.iui-unsupported-source {
+  margin: 0; padding: 8px;
+  background: var(--iui-code-bg); border-radius: 6px;
+  font-size: 0.75rem;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  max-height: 220px; overflow: auto;
+}
+
+.iui-waiting { color: var(--iui-text-muted); font-size: 0.875rem; }
+
+/* ── native controls ─────────────────────────────────────────────── */
+/*
+ * The three inputs stay native: the browser owns focus, keyboard and the
+ * screen-reader role. These rules only supply spacing and theme colour, and
+ * every value comes from the --iui-* aliases the root already defines.
+ */
+.iui-control {
+  display: flex; flex-direction: column; gap: 6px;
+  min-width: 0; max-width: 100%;
+}
+.iui-control-label { font-size: 0.875rem; font-weight: 600; color: var(--iui-text); }
+.iui-slider-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.iui-slider { flex: 1 1 auto; min-width: 0; max-width: 100%; accent-color: var(--iui-accent); }
+.iui-slider:focus-visible { outline: 2px solid var(--iui-accent); outline-offset: 2px; }
+.iui-control-value {
+  flex: 0 0 auto; min-width: 3ch; text-align: right;
+  font-variant-numeric: tabular-nums; font-weight: 600; color: var(--iui-text);
+}
+.iui-control-hint { font-size: 0.75rem; color: var(--iui-text-muted); }
+.iui-select {
+  font: inherit; font-size: 0.875rem; padding: 5px 8px;
+  color: var(--iui-text); background: var(--iui-surface-bg);
+  border: 1px solid var(--iui-border); border-radius: 6px;
+  max-width: 100%; min-width: 0;
+}
+.iui-select:focus-visible { outline: 2px solid var(--iui-accent); outline-offset: 2px; }
+.iui-checkbox { flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+.iui-checkbox-input { width: 16px; height: 16px; margin: 0; accent-color: var(--iui-accent); }
+.iui-checkbox .iui-control-label { font-weight: 500; }
+.iui-checkbox-input:focus-visible { outline: 2px solid var(--iui-accent); outline-offset: 2px; }
+.iui-visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.iui-metric-value[data-iui-invalid] { color: var(--iui-text-muted); }
+.iui-metric-diagnostic { font-size: 0.75rem; color: var(--iui-caution); }
+
+/* ── bar chart ───────────────────────────────────────────────────── */
+/*
+ * The chart is drawn from the layout's numbers only. Series colours come from
+ * the theme tokens, and the legend plus the data table name every series, so a
+ * reader never has to tell them apart by colour alone.
+ */
+.iui-chart {
+  /* A chart palette of its own: the host brand token is near-black in light
+     and near-white in dark, which makes every bar look like a default fill. */
+  --iui-chart-1: #3f6fd8;
+  --iui-chart-2: #2f8f5b;
+  --iui-chart-3: #b07a12;
+  --iui-chart-4: #c24a4a;
+  display: flex; flex-direction: column; gap: 8px;
+  margin: 0; min-width: 0; max-width: 100%;
+}
+[data-ds-dark-theme] .iui-chart {
+  --iui-chart-1: #7fa5ff;
+  --iui-chart-2: #63c98d;
+  --iui-chart-3: #e2b34f;
+  --iui-chart-4: #ef7f7f;
+}
+.iui-chart-caption { margin: 0; font-size: 0.8125rem; color: var(--iui-text-muted); }
+/*
+ * The drawing keeps its natural size, so a dense chart scrolls inside this
+ * region instead of being scaled down until its bars are invisible. The region
+ * is a keyboard stop in its own right: it is focusable and scrolls with the
+ * arrow keys, so a reader who never uses a pointer can still reach the last
+ * group. contain:layout keeps the wide drawing from widening the page.
+ */
+.iui-chart-scroll {
+  max-width: 100%; overflow-x: auto; overflow-y: hidden;
+  contain: layout paint; overscroll-behavior-x: contain;
+}
+.iui-chart-scroll:focus-visible { outline: 2px solid var(--iui-accent); outline-offset: 2px; }
+.iui-chart-svg { display: block; height: auto; overflow: visible; }
+.iui-chart-svg text { font-family: inherit; }
+.iui-chart-y-label { font-size: 11px; font-weight: 600; fill: var(--iui-text-muted); }
+.iui-chart-tick, .iui-chart-x-label { font-size: 11px; fill: var(--iui-text-muted); }
+.iui-chart-grid { stroke: var(--iui-border); stroke-width: 1; opacity: 0.55; }
+.iui-chart-axis { stroke: var(--iui-text-muted); stroke-width: 1; opacity: 0.8; }
+.iui-chart-bar { stroke: none; }
+.iui-chart-bar.iui-series-0 { fill: var(--iui-chart-1); }
+.iui-chart-bar.iui-series-1 { fill: var(--iui-chart-2); }
+.iui-chart-bar.iui-series-2 { fill: var(--iui-chart-3); }
+.iui-chart-bar.iui-series-3 { fill: var(--iui-chart-4); }
+.iui-chart-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
+.iui-chart-swatch.iui-series-0 { background: var(--iui-chart-1); }
+.iui-chart-swatch.iui-series-1 { background: var(--iui-chart-2); }
+.iui-chart-swatch.iui-series-2 { background: var(--iui-chart-3); }
+.iui-chart-swatch.iui-series-3 { background: var(--iui-chart-4); }
+.iui-chart-legend {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px;
+  margin: 0; padding: 0; font-size: 0.75rem; color: var(--iui-text);
+}
+.iui-chart-legend-item { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.iui-chart-data { font-size: 0.8125rem; min-width: 0; }
+.iui-chart-data summary { cursor: pointer; color: var(--iui-text-muted); }
+.iui-chart-data summary:focus-visible { outline: 2px solid var(--iui-accent); outline-offset: 2px; }
+.iui-chart-data .iui-table-scroll { max-height: 280px; overflow: auto; margin-top: 6px; }
+.iui-chart-note { margin: 0; font-size: 0.75rem; color: var(--iui-text-muted); }
+.iui-chart-empty { padding: var(--iui-gap-md); border: 1px dashed var(--iui-border); border-radius: var(--iui-radius); }
+
+/* Ordered line charts consume the existing chart palette without changing bars. */
+.iui-line-chart .iui-line-axis-label {
+  margin: 0; font-size: 0.8125rem; font-weight: 500;
+  color: var(--iui-text); overflow-wrap: anywhere;
+}
+.iui-line-chart .iui-line-series { color: var(--iui-chart-1); }
+.iui-line-chart .iui-line-1 { color: var(--iui-chart-2); }
+.iui-line-chart .iui-line-2 { color: var(--iui-chart-3); }
+.iui-line-chart .iui-line-3 { color: var(--iui-chart-4); }
+.iui-line-chart .iui-line-stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.iui-line-chart .iui-line-point { fill: currentColor; stroke: var(--iui-surface-bg); stroke-width: 0.75; }
+.iui-line-chart .iui-line-swatch { flex: 0 0 auto; overflow: visible; }
+.iui-line-chart .iui-chart-legend-item > span { overflow-wrap: anywhere; }
+
+/* Timeline connectors join adjacent input positions, independently of state. */
+.iui-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.iui-timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--iui-gap-md);
+  padding: 0 0 var(--iui-gap-lg);
+}
+.iui-timeline-item:last-child { padding-bottom: 0; }
+.iui-timeline-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 9px;
+  top: 23px;
+  bottom: -3px;
+  border-inline-start: 1px solid var(--iui-border);
+}
+.iui-timeline-content { min-width: 0; }
+.iui-timeline-label, .iui-timeline-detail {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.iui-timeline-label { font-weight: 600; }
+.iui-timeline-detail { margin: var(--iui-gap-sm) 0 0; }
+.iui-timeline-state {
+  display: block;
+  color: var(--iui-text-muted);
+  font-size: 0.875em;
+}
+.iui-timeline-marker {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  color: var(--iui-text-muted);
+}
+.iui-timeline-marker[data-state="done"] {
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  color: var(--iui-positive);
+}
+.iui-timeline-marker[data-state="done"]::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 11px;
+  left: 6px;
+  top: 2px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.iui-timeline-marker[data-state="active"] {
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  color: var(--iui-accent);
+}
+.iui-timeline-marker[data-state="active"]::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.iui-timeline-marker[data-state="pending"] {
+  border: 2px dashed currentColor;
+  border-radius: 50%;
+}
+.iui-timeline-marker[data-state="unmarked"]::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 9px;
+  border-top: 2px solid currentColor;
+}
+
+/* Diagram geometry has a natural size; scrolling never scales away its labels. */
+.iui-diagram { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%; margin: 0; }
+.iui-diagram figcaption, .iui-diagram-hint { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.iui-diagram-hint { font-size: 0.75rem; color: var(--iui-text-muted); }
+.iui-diagram-scroll, .iui-diagram-data { min-width: 0; max-width: 100%; overflow: auto; overscroll-behavior: contain; contain: layout paint; }
+.iui-diagram-scroll { max-height: 360px; border: 1px solid var(--iui-border); border-radius: var(--iui-radius); }
+.iui-diagram-scroll:focus-visible, .iui-diagram-data:focus-visible { outline: 2px solid var(--iui-accent); outline-offset: 2px; }
+.iui-diagram-scroll svg { display: block; max-width: none; flex: none; }
+.iui-diagram-scroll text { font-family: inherit; }
+.iui-diagram-node { fill: var(--iui-surface-bg); stroke: var(--iui-border); stroke-width: 1.5; }
+.iui-diagram-node-id { fill: var(--iui-text-muted); font-size: 11px; }
+.iui-diagram-node-label { fill: var(--iui-text); font-size: 13px; font-weight: 600; }
+.iui-diagram-edge { fill: none; stroke: var(--iui-text-muted); stroke-width: 1.5; stroke-linejoin: round; }
+.iui-diagram-arrow { fill: var(--iui-text-muted); }
+.iui-diagram-edge-label-bg { fill: var(--iui-surface-bg); stroke: var(--iui-border); stroke-width: 1; }
+.iui-diagram-edge-label { fill: var(--iui-text); font-size: 12px; }
+.iui-diagram-data { max-height: 280px; }
+.iui-diagram-data .iui-table { width: 100%; table-layout: fixed; }
+.iui-diagram-data th, .iui-diagram-data td, .iui-diagram-data caption { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.iui-fence-phase {
+  display: contents;
+}
+
+.iui-fence-phase > .iui-control-hint {
+  color: var(--dsw-alias-label-secondary, inherit);
+}
+
+.iui-action {
+  display: flex; align-items: baseline; gap: var(--iui-gap-sm); flex-wrap: wrap;
+}
+.iui-action-button {
+  min-height: 40px; max-width: 100%; padding: 4px 12px;
+  border: 1px solid var(--iui-border); border-radius: 6px;
+  background: var(--iui-surface-bg-2); color: var(--iui-text);
+  font: inherit; font-size: 0.875rem; overflow-wrap: anywhere; cursor: pointer;
+}
+.iui-action-button[data-intent="primary"] {
+  border-color: var(--iui-accent);
+  background: color-mix(in srgb, var(--iui-accent) 14%, var(--iui-surface-bg));
+  font-weight: 600;
+}
+.iui-action-button:focus-visible { outline: 2px solid var(--iui-accent); outline-offset: 2px; }
+.iui-action-button:disabled { opacity: 0.62; cursor: default; }
+.iui-action-confirm {
+  margin-block-start: var(--iui-gap-md); padding: var(--iui-gap-md);
+  border-inline-start: 2px solid var(--iui-accent);
+  background: var(--iui-surface-bg);
+  display: grid; gap: var(--iui-gap-sm); grid-template-columns: minmax(0, 1fr);
+}
+.iui-action-confirm p { margin: 0; }
+.iui-action-heading { font-weight: 600; }
+.iui-action-draft { color: var(--iui-text-muted); }
+.iui-action-preview {
+  margin: 0; padding: var(--iui-gap-sm) var(--iui-gap-md); background: var(--iui-code-bg);
+  font: inherit; font-size: 0.875rem; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.iui-action-tools { display: flex; flex-wrap: wrap; gap: var(--iui-gap-sm); }
+.iui-settings {
+  display: grid;
+  gap: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.iui-settings-form,
+.iui-settings-phrase {
+  display: grid;
+  gap: 12px;
+}
+
+.iui-settings-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+}
+
+.iui-settings-row [role="switch"] {
+  flex: none;
+}
+
+.iui-settings-row p,
+.iui-settings-phrase p {
+  max-inline-size: 64ch;
+  margin: 4px 0 0;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.iui-settings-phrase p[data-invalid="true"] {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.iui-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.iui-settings-actions > span:first-child {
+  min-inline-size: min(100%, 14rem);
+  flex: 1;
+}
