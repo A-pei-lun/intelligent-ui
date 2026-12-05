@@ -3,4 +3,5 @@
       name: '@a-pei-lun/intelligent-ui'
       config:
         mode: manual
+        resumeMode: manual
         manualTriggerPhrase: '请用交互视图'

@@ -1,0 +1,91 @@
+[简体中文](README.md) | English
+
+# Intelligent UI
+
+Add interactive data cards, charts, topology diagrams, and forms to DeepSeek Harness (DSH) conversations with declarative views. Drag a slider to recalculate a budget, filter and sort an inventory, or start a follow-up from a card.
+
+![Capacity and cost budget in dark mode](./docs/assets/dashboard-dark.png)
+*Capacity and cost budget. Dragging the traffic multiplier to 1.5 updates cost, throughput, and the bar chart together.*
+
+![Rollout topology and node table in dark mode](./docs/assets/diagram-dark.png)
+*Rollout topology. A right-angle arrow links the gateway to the canary cluster. The node and edge tables describe the connection.*
+
+![Capacity inventory in light mode](./docs/assets/datatable-light.png)
+*Capacity inventory. Select, checkbox, and tab controls share the card with a table filtered to East China and sorted by monthly cost.*
+
+![Chinese plugin details and settings in light mode](./docs/assets/plugin-settings-light.png)
+*Plugin details and settings. Switch to Auto, pause injection, or customize the manual trigger phrase.*
+
+## Installation
+
+Requires **DSH `>=0.2.3-alpha.1 <0.3.0`** and **Node `>=24.22.3`**. The package's Node `engines` range is `^24.22.3 || >=26.13.1`.
+
+Install from the GitHub repository:
+
+```sh
+dsh plugin add https://github.com/A-pei-lun/intelligent-ui
+```
+
+If pnpm blocks the Git dependency's `prepare` script, approve the exact entry it prints under `allowBuilds` in the target profile's `pnpm-workspace.yaml`, then retry.
+
+Install from a local tarball. Replace the example path with the actual location.
+
+```sh
+dsh plugin add ./a-pei-lun-intelligent-ui-0.1.0.tgz
+```
+
+After the npm release, install by package name:
+
+```sh
+dsh plugin add @a-pei-lun/intelligent-ui
+```
+
+To target a specific profile, put `--profile <name>` between `dsh plugin` and `add`.
+
+## Trigger modes and settings
+
+- **Manual (default).** Include `请用交互视图` in a message to request a view, for example `请用交互视图，比较这两套部署的成本` to compare deployment costs. You can customize the phrase in the plugin settings.
+- **Auto.** Turn on automatic triggering and save. The assistant will decide when to use a view for subsequent requests. Saving applies the new mode immediately.
+- **Pause injection.** Pause view instructions for subsequent requests. Turn off the pause to restore the previous trigger mode. Existing views remain interactive.
+- **Clear local interactive view state.** Use the plugin settings to clear saved control values, selected tabs, and table preferences from the current browser.
+
+## 18 built-in components
+
+| Category | Components | What they do |
+| --- | --- | --- |
+| Layout | `Surface`, `Section`, `Stack`, `Grid` | Organize cards, sections, vertical stacks, and responsive columns |
+| Text and metrics | `Text`, `Metric`, `Note` | Show prose, numbers with units, and callouts |
+| Controls | `Slider`, `Select`, `Checkbox`, `Tabs` | Adjust values, choose options, toggle values, and switch tabs |
+| Charts and data | `Comparison`, `DataTable`, `BarChart`, `LineChart`, `Timeline`, `Diagram` | Compare plans, sort and filter records, and show categories, trends, stages, and topology |
+| Follow-up actions | `ActionButton` | Preview and confirm a follow-up from a view |
+
+## Security and privacy
+
+- Strict declarative validation allows only built-in components and rejects arbitrary HTML, SVG, and script injection. The plugin draws the chart and diagram graphics itself.
+- Only top-level `dsh-ui-v1` fences that meet the protocol can render as views. Quoted and tutorial examples stay as written. Failed validation shows a message and preserves the source.
+- Linked control updates run in the browser without network requests. Interaction state stays in the current browser's IndexedDB.
+- `ActionButton` previews the follow-up and sends it only after you confirm. It preserves any draft in the composer.
+
+## Uninstallation
+
+```sh
+dsh plugin remove @a-pei-lun/intelligent-ui
+```
+
+If you changed any settings, restore the defaults and save before uninstalling. The defaults are Manual mode, injection active, and `请用交互视图` as the trigger phrase. DSH keeps custom overrides in the profile's `cordis.patch.yml` after uninstalling. This can produce a non-fatal `patch: entry "intelligent-ui" not found` message on restart or when running `--dump-config`. If you already uninstalled the plugin, remove the `id: intelligent-ui` entry from the profile's `cordis.patch.yml` to clear the message.
+
+## Local development
+
+```sh
+pnpm install
+pnpm run typecheck
+pnpm run test
+pnpm run build
+pnpm pack
+```
+
+## License and credits
+
+[MIT License](LICENSE), Copyright (c) 2026 A-pei-lun.
+
+This independent, third-party community plugin is built for DeepSeek Harness and is unaffiliated with the official DeepSeek project. Thanks to `@openuidev/lang-core` for the declarative language foundation.

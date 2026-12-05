@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Intelligent UI",
-    "description": "Ask the assistant for an interactive view in chat."
+    "description": "Ask the assistant for an interactive view in chat.",
+    "detail": "docs/DETAIL.md"
   }
 }
