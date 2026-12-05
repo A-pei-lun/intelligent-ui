@@ -83,7 +83,7 @@ export function LineChartView({ args, context }: { args: readonly ValidatedValue
     if (host === null || typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver((entries) => {
       const measured = entries[0]?.contentRect.width
-      if (measured !== undefined && measured > 0) setWidth(Math.round(measured))
+      if (measured !== undefined && measured > 0) setWidth(Math.floor(measured))
     })
     observer.observe(host)
     return () => observer.disconnect()

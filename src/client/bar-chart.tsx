@@ -154,7 +154,7 @@ export function BarChartView({ args, context }: {
     if (host === null || typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver((entries) => {
       const next = entries[0]?.contentRect.width
-      if (next !== undefined && next > 0) setWidth(Math.round(next))
+      if (next !== undefined && next > 0) setWidth(Math.floor(next))
     })
     observer.observe(host)
     return () => observer.disconnect()

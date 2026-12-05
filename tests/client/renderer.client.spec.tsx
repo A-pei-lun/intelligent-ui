@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { FenceSurface, FenceWaiting, planFence } from '../../src/client/FenceSurface.tsx'
@@ -19,6 +20,36 @@ const fence = (...lines: string[]): string => lines.join('\n')
 function renderFence(source: string) {
   return render(<FenceSurface lang="dsh-ui-v1" source={source} />)
 }
+
+describe('Wide tables and fractional chart widths', () => {
+  it('declares word wrapping on table cells', () => {
+    const css = readFileSync('src/client/intelligent.css', 'utf8')
+    const cellRule = /(?:^|\n)\.iui-table td\s*\{([^}]*)\}/.exec(css)?.[1]
+    expect(cellRule).toMatch(/(?:^|;)\s*overflow-wrap\s*:\s*break-word\s*;/)
+    expect(cellRule).toMatch(/(?:^|;)\s*word-break\s*:\s*normal\s*;/)
+  })
+
+  it.each(['LineChart', 'BarChart'])('rounds %s down to fit its container', (chart) => {
+    class FractionalResizeObserver {
+      constructor(private readonly callback: ResizeObserverCallback) {}
+
+      observe() {
+        this.callback([{ contentRect: { width: 688.6 } }] as ResizeObserverEntry[], this)
+      }
+
+      unobserve() {}
+      disconnect() {}
+    }
+
+    vi.stubGlobal('ResizeObserver', FractionalResizeObserver)
+    try {
+      const { container } = renderFence(`root = ${chart}(["a", "b"], [{ "name": "S", "values": [1, 2] }], "u")`)
+      expect(container.querySelector('svg.iui-chart-svg')?.getAttribute('width')).toBe('688')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+})
 
 function unsupported(source: string, translate?: (key: string) => string, path = 'root') {
   return <Unsupported component="FutureWidget" context={{ source, copy: makeCopy(translate), depth: 0, index: new Map(), path }} />

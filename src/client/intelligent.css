@@ -109,6 +109,7 @@
 .iui-comparison { min-width: 0; max-width: 100%; overflow-x: auto; }
 .iui-table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
 .iui-table th, .iui-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--iui-border); vertical-align: top; }
+.iui-table td { overflow-wrap: break-word; word-break: normal; }
 /* Headers keep their words: a narrow container scrolls the table inside
  * .iui-comparison instead of crushing every header into single characters.
  * Cells still wrap, so ordinary prose stays readable. */
