@@ -42,7 +42,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
 }
 
 type Repository = ReturnType<typeof createOccurrenceRepository>
-const PACKAGE_ID = '@a-pei-lun/intelligent-ui'
+const PACKAGE_ID = '@a-pei-lun/dsh-intelligent-ui'
 const FENCE_SLOT = 'conversation.chat.markdown.fence'
 const SETTINGS_SLOT = 'plugins.bundle.config'
 const CLEAR_SLOT = 'settings.general.group.data.item'
@@ -303,7 +303,7 @@ export function apply(ctx: Context): void {
       inject: () => ({ ...clearFace, hooks: { ...clearFace.hooks, settingsForm: settingsSource } }),
     }, PluginSettings))
     scope.slots.inject(FENCE_SLOT, () => scope.slots.register({
-      name: FENCE_SLOT, key: 'dsh-ui-v1', id: '@a-pei-lun/intelligent-ui/fence', locale: IUI_NS,
+      name: FENCE_SLOT, key: 'dsh-ui-v1', id: '@a-pei-lun/dsh-intelligent-ui/fence', locale: IUI_NS,
       inject: sessionId => ({
         hooks: { ...repository.hooks, settingsForm: settingsSource }, commit: repository.commit, edit: repository.edit,
         attach: repository.attach, settle: repository.settle, actionHost: forSession(sessionId),

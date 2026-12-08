@@ -20,7 +20,7 @@ import { DEFAULT_MANUAL_TRIGGER_PHRASE, type RuntimeConfig } from '../../src/run
 const fenceSlot = 'conversation.chat.markdown.fence'
 const settingsSlot = 'plugins.bundle.config'
 const dataSlot = 'settings.general.group.data.item'
-const packageId = '@a-pei-lun/intelligent-ui'
+const packageId = '@a-pei-lun/dsh-intelligent-ui'
 const slider = 'root = Slider("rate", "Rate", 0, 10, 1, 2)'
 const en = BUILT_IN.en
 
@@ -49,7 +49,7 @@ afterEach(() => {
 })
 
 it('registers and executes a platform-only Client factory through the DSH Web wrapper', () => {
-  expect(script).toMatch(/^window\.__ModuleLoader__\.load\(\{\s+id: "@a-pei-lun\/intelligent-ui",\s+factory: \(require\) => \{/u)
+  expect(script).toMatch(/^window\.__ModuleLoader__\.load\(\{\s+id: "@a-pei-lun\/dsh-intelligent-ui",\s+factory: \(require\) => \{/u)
   expect(script).toMatch(/var module = \{ exports: \{\} \};\s+var exports = module\.exports;/u)
   expect(script.trimEnd()).toMatch(/return module\.exports;\s+\}\s+\}\);$/u)
   const platform = new Set([

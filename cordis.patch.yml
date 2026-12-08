@@ -1,6 +1,6 @@
 - insert:
     - id: intelligent-ui
-      name: '@a-pei-lun/intelligent-ui'
+      name: '@a-pei-lun/dsh-intelligent-ui'
       config:
         mode: manual
         resumeMode: manual

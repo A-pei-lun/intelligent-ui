@@ -28,16 +28,16 @@ dsh plugin add https://github.com/A-pei-lun/intelligent-ui
 
 If pnpm blocks the Git dependency's `prepare` script, approve the exact entry it prints under `allowBuilds` in the target profile's `pnpm-workspace.yaml`, then retry.
 
-Install from a local tarball. Replace the example path with the actual location.
+Download the complete `.tgz` package from [GitHub Releases](https://github.com/A-pei-lun/intelligent-ui/releases) and install from the local tarball. Replace the example path with the actual location.
 
 ```sh
-dsh plugin add ./a-pei-lun-intelligent-ui-0.1.0.tgz
+dsh plugin add ./a-pei-lun-dsh-intelligent-ui-0.1.0.tgz
 ```
 
 After the npm release, install by package name:
 
 ```sh
-dsh plugin add @a-pei-lun/intelligent-ui
+dsh plugin add @a-pei-lun/dsh-intelligent-ui
 ```
 
 To target a specific profile, put `--profile <name>` between `dsh plugin` and `add`.
@@ -69,7 +69,7 @@ To target a specific profile, put `--profile <name>` between `dsh plugin` and `a
 ## Uninstallation
 
 ```sh
-dsh plugin remove @a-pei-lun/intelligent-ui
+dsh plugin remove @a-pei-lun/dsh-intelligent-ui
 ```
 
 If you changed any settings, restore the defaults and save before uninstalling. The defaults are Manual mode, injection active, and `请用交互视图` as the trigger phrase. DSH keeps custom overrides in the profile's `cordis.patch.yml` after uninstalling. This can produce a non-fatal `patch: entry "intelligent-ui" not found` message on restart or when running `--dump-config`. If you already uninstalled the plugin, remove the `id: intelligent-ui` entry from the profile's `cordis.patch.yml` to clear the message.

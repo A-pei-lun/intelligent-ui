@@ -28,16 +28,16 @@ dsh plugin add https://github.com/A-pei-lun/intelligent-ui
 
 如果 pnpm 提示 Git 依赖的 `prepare` 脚本未获批准，可在目标 profile 的 `pnpm-workspace.yaml` 中用 `allowBuilds` 授权 pnpm 打印的准确条目，再重试。
 
-从本地安装包安装（将文件路径换成实际位置）：
+从 [GitHub Releases](https://github.com/A-pei-lun/intelligent-ui/releases) 下载完整 `.tgz` 插件包后，从本地安装（将文件路径换成实际位置）：
 
 ```sh
-dsh plugin add ./a-pei-lun-intelligent-ui-0.1.0.tgz
+dsh plugin add ./a-pei-lun-dsh-intelligent-ui-0.1.0.tgz
 ```
 
 npm 发布后可按包名安装：
 
 ```sh
-dsh plugin add @a-pei-lun/intelligent-ui
+dsh plugin add @a-pei-lun/dsh-intelligent-ui
 ```
 
 使用指定 profile 时，把 `--profile <名称>` 放在 `dsh plugin` 和 `add` 之间。
@@ -69,7 +69,7 @@ dsh plugin add @a-pei-lun/intelligent-ui
 ## 卸载
 
 ```sh
-dsh plugin remove @a-pei-lun/intelligent-ui
+dsh plugin remove @a-pei-lun/dsh-intelligent-ui
 ```
 
 卸载前若改过设置，建议先恢复默认并保存。默认设置为口令触发、注入未暂停、口令 `请用交互视图`。DSH 卸载时会保留 profile `cordis.patch.yml` 中已有的用户覆盖，重启或运行 `--dump-config` 时可能出现一条非致命的 `patch: entry "intelligent-ui" not found` 提示。已卸载时，从该 profile 的 `cordis.patch.yml` 中手动删除 `id: intelligent-ui` 条目即可消除提示。

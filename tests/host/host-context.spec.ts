@@ -517,7 +517,7 @@ describe('automatic prompt rules', () => {
 
 describe('built package entry points', () => {
   it.each(['manual', 'auto', 'off'] as const)('matches source Host output in %s mode', async (mode) => {
-    const built = await import('@a-pei-lun/intelligent-ui')
+    const built = await import('@a-pei-lun/dsh-intelligent-ui')
     const config = { ...MANUAL, mode }
     expect(built.buildIntelligentUiPrompt(config)).toEqual(plugin.buildIntelligentUiPrompt(config))
     expect(built.Config().mode.get()).toBe(plugin.Config().mode.get())
@@ -532,7 +532,7 @@ describe('built package entry points', () => {
   })
 
   it('matches the frozen catalog in the standalone ESM export', async () => {
-    const built = await import('@a-pei-lun/intelligent-ui/spec')
+    const built = await import('@a-pei-lun/dsh-intelligent-ui/spec')
     expect(built.PROTOCOL_VERSION).toBe(1)
     expect(built.CATALOG_VERSION).toBe(CATALOG_VERSION)
     expect(built.catalogHash()).toBe(catalogHash())
