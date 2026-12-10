@@ -1,0 +1,47 @@
+.iui-settings {
+  display: grid;
+  gap: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.iui-settings-form,
+.iui-settings-phrase {
+  display: grid;
+  gap: 12px;
+}
+
+.iui-settings-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+}
+
+.iui-settings-row [role="switch"] {
+  flex: none;
+}
+
+.iui-settings-row p,
+.iui-settings-phrase p {
+  max-inline-size: 64ch;
+  margin: 4px 0 0;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.iui-settings-phrase p[data-invalid="true"] {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.iui-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.iui-settings-actions > span:first-child {
+  min-inline-size: min(100%, 14rem);
+  flex: 1;
+}
