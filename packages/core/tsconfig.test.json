@@ -1,0 +1,35 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "paths": {
+      "@a-pei-lun/intelligent-ui-core": [
+        "./src/index.ts"
+      ],
+      "@a-pei-lun/intelligent-ui-core/spec": [
+        "./src/spec/index.ts"
+      ],
+      "@a-pei-lun/intelligent-ui-core/preflight": [
+        "./src/preflight.ts"
+      ],
+      "@a-pei-lun/intelligent-ui-core/runtime-config": [
+        "./src/runtime-config.ts"
+      ],
+      "@a-pei-lun/intelligent-ui-core/prompt": [
+        "./src/prompt.ts"
+      ],
+      "@a-pei-lun/intelligent-ui-core/client": [
+        "./src/client/index.ts"
+      ],
+      "@a-pei-lun/intelligent-ui-core/styles.css": [
+        "./src/client/intelligent.css"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "tests/**/*.ts",
+    "tests/**/*.tsx"
+  ]
+}
