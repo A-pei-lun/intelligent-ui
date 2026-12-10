@@ -2,39 +2,52 @@
 
 # Intelligent UI 交互视图
 
-在 DeepSeek Harness（DSH）对话里，用声明式视图展示可直接操作的数据卡片、图表、拓扑与表单。拖动滑块就能重算预算，用筛选和排序查看台账，也可以从卡片发起续问。
+Intelligent UI 是基于 `dsh-ui-v1` 的多宿主 Monorepo。交互视图用声明式数据描述卡片、图表、拓扑和表单，用户可以拖动滑块重算预算、筛选和排序台账，或从卡片发起续问。
 
-![深色主题下的容量与成本预算](./docs/assets/dashboard-dark.png)
+| 包 | 职责 |
+| --- | --- |
+| [`@a-pei-lun/intelligent-ui-core`](./packages/core/package.json) | 零宿主依赖的核心引擎，提供协议目录 1.5.0、安全预检、提示词构造、18 种纯 React 交互组件、图表与拓扑排版以及本地持久化 |
+| [`@a-pei-lun/dsh-intelligent-ui`](./packages/dsh/README.md) | 面向 DeepSeek Harness（DSH `>=0.2.3-alpha.1 <0.3.0`）的自包含内联插件 |
+
+仓库为 Codex 等其他 AI 编程宿主预留了独立适配包的位置，相关适配属于后续计划。
+
+以下截图来自 DSH 插件。
+
+![深色主题下的容量与成本预算](./packages/dsh/docs/assets/dashboard-dark.png)
 *容量与成本预算。流量倍率拖到 1.5 后，费用、吞吐和柱状图同步更新。*
 
-![深色主题下的发布拓扑和节点表](./docs/assets/diagram-dark.png)
+![深色主题下的发布拓扑和节点表](./packages/dsh/docs/assets/diagram-dark.png)
 *发布拓扑。正交箭头连接入口网关和灰度集群，节点表和边表列出对应关系。*
 
-![浅色主题下的容量台账](./docs/assets/datatable-light.png)
+![浅色主题下的容量台账](./packages/dsh/docs/assets/datatable-light.png)
 *容量台账。通过下拉框、复选框和页签切换视图，在表里筛选华东资源并按月费升序排列。*
 
-![浅色主题下的中文插件详情与设置](./docs/assets/plugin-settings-light.png)
+![浅色主题下的中文插件详情与设置](./packages/dsh/docs/assets/plugin-settings-light.png)
 *插件详情与设置。可切换自动触发、暂停注入，也可自定义手动触发口令。*
 
 ## 安装
 
-需要 **DSH `>=0.2.3-alpha.1 <0.3.0`** 和 **Node `>=24.22.3`**。当前包的 Node `engines` 为 `^24.22.3 || >=26.13.1`，请按该范围选版本。
+需要 **DSH `>=0.2.3-alpha.1 <0.3.0`** 和 **Node `^24.22.3 || >=26.13.1`**。
 
-从 GitHub 仓库安装：
-
-```sh
-dsh plugin add https://github.com/A-pei-lun/intelligent-ui
-```
-
-如果 pnpm 提示 Git 依赖的 `prepare` 脚本未获批准，可在目标 profile 的 `pnpm-workspace.yaml` 中用 `allowBuilds` 授权 pnpm 打印的准确条目，再重试。
-
-从 [GitHub Releases](https://github.com/A-pei-lun/intelligent-ui/releases) 下载完整 `.tgz` 插件包后，从本地安装（将文件路径换成实际位置）：
+v0.1.1 发布后，推荐直接安装 [GitHub Release](https://github.com/A-pei-lun/intelligent-ui/releases/tag/v0.1.1) 的预构建自包含包，安装时无需编译源码。
 
 ```sh
-dsh plugin add ./a-pei-lun-dsh-intelligent-ui-0.1.0.tgz
+dsh plugin add https://github.com/A-pei-lun/intelligent-ui/releases/download/v0.1.1/a-pei-lun-dsh-intelligent-ui-0.1.1.tgz
 ```
 
-npm 发布后可按包名安装：
+也可以先下载，再从本地安装。把示例路径换成文件的实际位置。
+
+```sh
+dsh plugin add ./a-pei-lun-dsh-intelligent-ui-0.1.1.tgz
+```
+
+需要从 Git 安装源码时，可用 DSH/pnpm 的 `path:` 子目录语法指向 `packages/dsh`。源码安装需要构建工具链。如果 pnpm 提示 Git 依赖的 `prepare` 脚本未获批准，可在目标 profile 的 `pnpm-workspace.yaml` 中用 `allowBuilds` 授权 pnpm 打印的准确条目，再重试。
+
+```sh
+dsh plugin add 'git+https://github.com/A-pei-lun/intelligent-ui.git#path:/packages/dsh'
+```
+
+npm 发布后可按包名安装。
 
 ```sh
 dsh plugin add @a-pei-lun/dsh-intelligent-ui
@@ -78,10 +91,10 @@ dsh plugin remove @a-pei-lun/dsh-intelligent-ui
 
 ```sh
 pnpm install
+pnpm run build
 pnpm run typecheck
 pnpm run test
-pnpm run build
-pnpm pack
+pnpm run pack:dsh
 ```
 
 ## 协议与致谢

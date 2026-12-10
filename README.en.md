@@ -2,39 +2,52 @@
 
 # Intelligent UI
 
-Add interactive data cards, charts, topology diagrams, and forms to DeepSeek Harness (DSH) conversations with declarative views. Drag a slider to recalculate a budget, filter and sort an inventory, or start a follow-up from a card.
+Intelligent UI is a multi-host monorepo for declarative `dsh-ui-v1` views. Users can drag a slider to recalculate a budget, filter and sort an inventory, or start a follow-up from a card.
 
-![Capacity and cost budget in dark mode](./docs/assets/dashboard-dark.png)
+| Package | Role |
+| --- | --- |
+| [`@a-pei-lun/intelligent-ui-core`](./packages/core/package.json) | Host-agnostic engine with catalog 1.5.0, safety preflight, prompt construction, 18 pure React components, chart and topology layout, and local persistence |
+| [`@a-pei-lun/dsh-intelligent-ui`](./packages/dsh/README.en.md) | Self-contained inline plugin for DeepSeek Harness (DSH `>=0.2.3-alpha.1 <0.3.0`) |
+
+The repository leaves room for separate adapters for Codex and other AI coding hosts. Those adapters are planned.
+
+The screenshots below show the DSH plugin.
+
+![Capacity and cost budget in dark mode](./packages/dsh/docs/assets/dashboard-dark.png)
 *Capacity and cost budget. Dragging the traffic multiplier to 1.5 updates cost, throughput, and the bar chart together.*
 
-![Rollout topology and node table in dark mode](./docs/assets/diagram-dark.png)
+![Rollout topology and node table in dark mode](./packages/dsh/docs/assets/diagram-dark.png)
 *Rollout topology. A right-angle arrow links the gateway to the canary cluster. The node and edge tables describe the connection.*
 
-![Capacity inventory in light mode](./docs/assets/datatable-light.png)
+![Capacity inventory in light mode](./packages/dsh/docs/assets/datatable-light.png)
 *Capacity inventory. Select, checkbox, and tab controls share the card with a table filtered to East China and sorted by monthly cost.*
 
-![Chinese plugin details and settings in light mode](./docs/assets/plugin-settings-light.png)
+![Chinese plugin details and settings in light mode](./packages/dsh/docs/assets/plugin-settings-light.png)
 *Plugin details and settings. Switch to Auto, pause injection, or customize the manual trigger phrase.*
 
 ## Installation
 
-Requires **DSH `>=0.2.3-alpha.1 <0.3.0`** and **Node `>=24.22.3`**. The package's Node `engines` range is `^24.22.3 || >=26.13.1`.
+Requires **DSH `>=0.2.3-alpha.1 <0.3.0`** and **Node `^24.22.3 || >=26.13.1`**.
 
-Install from the GitHub repository:
-
-```sh
-dsh plugin add https://github.com/A-pei-lun/intelligent-ui
-```
-
-If pnpm blocks the Git dependency's `prepare` script, approve the exact entry it prints under `allowBuilds` in the target profile's `pnpm-workspace.yaml`, then retry.
-
-Download the complete `.tgz` package from [GitHub Releases](https://github.com/A-pei-lun/intelligent-ui/releases) and install from the local tarball. Replace the example path with the actual location.
+Once v0.1.1 is published, install the prebuilt, self-contained package from the [GitHub Release](https://github.com/A-pei-lun/intelligent-ui/releases/tag/v0.1.1). Installation requires no compilation.
 
 ```sh
-dsh plugin add ./a-pei-lun-dsh-intelligent-ui-0.1.0.tgz
+dsh plugin add https://github.com/A-pei-lun/intelligent-ui/releases/download/v0.1.1/a-pei-lun-dsh-intelligent-ui-0.1.1.tgz
 ```
 
-After the npm release, install by package name:
+You can also download the tarball first and install it locally. Replace the example path with the actual location.
+
+```sh
+dsh plugin add ./a-pei-lun-dsh-intelligent-ui-0.1.1.tgz
+```
+
+For a Git source install, use the DSH/pnpm `path:` syntax to select `packages/dsh`. A source install requires the build toolchain. If pnpm blocks the Git dependency's `prepare` script, approve the exact entry it prints under `allowBuilds` in the target profile's `pnpm-workspace.yaml`, then retry.
+
+```sh
+dsh plugin add 'git+https://github.com/A-pei-lun/intelligent-ui.git#path:/packages/dsh'
+```
+
+Once the package is published to npm, you can install it by name.
 
 ```sh
 dsh plugin add @a-pei-lun/dsh-intelligent-ui
@@ -78,10 +91,10 @@ If you changed any settings, restore the defaults and save before uninstalling. 
 
 ```sh
 pnpm install
+pnpm run build
 pnpm run typecheck
 pnpm run test
-pnpm run build
-pnpm pack
+pnpm run pack:dsh
 ```
 
 ## License and credits
